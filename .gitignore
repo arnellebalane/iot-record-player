@@ -2,3 +2,6 @@
 .cache
 build
 secrets.cpp
+.history/
+*.kicad_prl
+*.lck

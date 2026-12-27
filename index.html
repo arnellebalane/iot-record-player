@@ -1,0 +1,8 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>IoT Record Player</title>
+<script>
+    // Spotify only redirects to HTTPS, which the board can't serve. This must be a page
+    // navigation: browsers block fetch() from an HTTPS page to an HTTP address.
+    location.replace('http://iot-record-player.local' + location.pathname + location.search);
+</script>

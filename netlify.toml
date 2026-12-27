@@ -1,9 +1,0 @@
-[build]
-  # Publish only the page: the project root also holds other files that are not needed for the deployment.
-  command = "mkdir -p dist && cp index.html dist/"
-  publish = "dist"
-
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200

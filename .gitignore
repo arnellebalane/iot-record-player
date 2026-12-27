@@ -5,4 +5,3 @@ secrets.cpp
 .history/
 *.kicad_prl
 *.lck
-dist

@@ -5,14 +5,14 @@
 #include "secrets.h"
 #include "http-client.h"
 
-// Nov 2023: an unset clock counts up from 1970, so any later time means it has been set
+// Nov 2023, an unset clock starts from 1970
 #define CLOCK_SET_THRESHOLD 1700000000
 
 BearSSL::WiFiClientSecure httpClient;
 BearSSL::X509List trustedRoots;
 
 void configureCertificates() {
-    // Certificate dates can't be verified until the clock is set
+    // Needed to verify certificate dates
     configTime(0, 0, "pool.ntp.org", "time.nist.gov");
     Serial.print("Setting clock");
     while (time(nullptr) < CLOCK_SET_THRESHOLD) {
@@ -23,6 +23,9 @@ void configureCertificates() {
 
     trustedRoots.append(CA_CERTIFICATE.c_str());
     httpClient.setTrustAnchors(&trustedRoots);
+
+    // Default 16KB receive buffer runs out of memory, but TLS records over 8KB will fail
+    httpClient.setBufferSizes(8192, 512);
 }
 
 HttpResponse sendHttpRequest(String method, String url, String payload, HttpHeaders headers) {
@@ -49,6 +52,8 @@ HttpResponse sendHttpRequest(String method, String url, String payload, HttpHead
         response.body = http.getString();
     }
     http.end();
+    // Free the TLS buffers, end() keeps them for reuse
+    httpClient.stop();
 
     return response;
 }

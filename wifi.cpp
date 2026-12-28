@@ -1,15 +1,14 @@
 #include <ESP8266WiFi.h>
 #include <ESP8266mDNS.h>
+#include "boards.h"
 #include "storage.h"
 #include "secrets.h"
 #include "wifi.h"
 
-#define WIFI_MODE_PIN 5 // D1
-
 int wifiMode;
 
 void determineWifiMode() {
-    if (digitalRead(WIFI_MODE_PIN) == LOW) {
+    if (digitalRead(boardPins.wifiMode) == LOW) {
         wifiMode = WIFI_MODE_STATION;
     } else {
         wifiMode = WIFI_MODE_ACCESS_POINT;

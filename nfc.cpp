@@ -1,10 +1,11 @@
 #include <SPI.h>
 #include <PN532_SPI.h>
 #include <PN532.h>
+#include "boards.h"
 #include "nfc.h"
 #include "secrets.h"
 
-PN532_SPI spi(SPI, 2);
+PN532_SPI spi(SPI, boardPins.nfcSelect);
 PN532 nfc(spi);
 
 uint8_t supportedUidLength = 4;

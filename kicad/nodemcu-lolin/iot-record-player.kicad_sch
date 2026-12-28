@@ -1596,6 +1596,10 @@
 		(uuid "e90f02e4-08de-42d9-997b-111e75f1a8f3")
 	)
 	(no_connect
+		(at 166.37 99.06)
+		(uuid "05e7b42b-1919-4b33-9fdc-ac042d8d7dff")
+	)
+	(no_connect
 		(at 125.73 88.9)
 		(uuid "16ebb544-25d2-4625-afad-c82a4be6ae72")
 	)
@@ -1634,10 +1638,6 @@
 	(no_connect
 		(at 166.37 91.44)
 		(uuid "755c0fa4-717d-471f-9b6f-3aff4c31ad89")
-	)
-	(no_connect
-		(at 166.37 99.06)
-		(uuid "7db87a2c-a53e-455e-a3d2-198a8637725a")
 	)
 	(no_connect
 		(at 166.37 73.66)

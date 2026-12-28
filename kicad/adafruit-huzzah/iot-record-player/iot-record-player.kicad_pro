@@ -263,7 +263,12 @@
     "equivalence_files": []
   },
   "erc": {
-    "erc_exclusions": [],
+    "erc_exclusions": [
+      [
+        "lib_symbol_mismatch|1054100|368300|4824d298-d302-4c7c-a767-e7b7bb757882|00000000-0000-0000-0000-000000000000|||",
+        ""
+      ]
+    ],
     "meta": {
       "version": 0
     },
@@ -539,6 +544,22 @@
       {
         "netclass": "Power",
         "pattern": "GND"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*BAT_POS"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*BAT_NEG"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*CHG_OUT"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*VBAT"
       }
     ]
   },
@@ -683,7 +704,7 @@
         "uuid": "25198ec6-9893-4b6d-ada5-05e205c7deb9"
       }
     ],
-    "used_designators": "#FLG1,#PWR1-4,A1,R1,SW1,U1",
+    "used_designators": "#FLG1-2,#PWR1-4,A1,J1-2,R1,SW1,U1-2",
     "variants": []
   },
   "sheets": [
